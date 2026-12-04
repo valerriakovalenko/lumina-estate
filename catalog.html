@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — Lumina Estate</title>
+  <meta name="description" content="Каталог нерухомості в Києві та області. Квартири, будинки, комерція, земельні ділянки.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Lumina <span>Estate</span></a>
+      <nav class="nav">
+        <a href="index.html" data-i18n="nav_home">Головна</a>
+        <a href="catalog.html" class="active" data-i18n="nav_catalog">Каталог</a>
+        <a href="services.html" data-i18n="nav_services">Послуги</a>
+        <a href="about.html" data-i18n="nav_about">Про нас</a>
+        <a href="contacts.html" data-i18n="nav_contacts">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="ua">UA</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 data-i18n="catalog_title">Каталог нерухомості</h2>
+        <p data-i18n="catalog_subtitle">Знайдіть об'єкт, який підходить саме вам</p>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group search-input">
+          <label data-i18n="filter_search">Пошук</label>
+          <input type="text" id="filter-search" data-i18n-placeholder="filter_search" placeholder="Пошук за назвою або адресою...">
+        </div>
+        <div class="filter-group">
+          <label data-i18n="filter_type">Тип</label>
+          <select id="filter-type">
+            <option value="" data-i18n="filter_type_all">Усі типи</option>
+            <option value="apartment" data-i18n="filter_type_apartment">Квартири</option>
+            <option value="house" data-i18n="filter_type_house">Будинки</option>
+            <option value="commercial" data-i18n="filter_type_commercial">Комерційна</option>
+            <option value="land" data-i18n="filter_type_land">Земельні ділянки</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label data-i18n="filter_price">Ціна до ($)</label>
+          <select id="filter-price">
+            <option value="">—</option>
+            <option value="100000">$100 000</option>
+            <option value="200000">$200 000</option>
+            <option value="300000">$300 000</option>
+            <option value="500000">$500 000</option>
+            <option value="1000000">$1 000 000</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label data-i18n="filter_rooms">Кімнати</label>
+          <select id="filter-rooms">
+            <option value="" data-i18n="filter_rooms_all">Будь-яка</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4+</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label data-i18n="filter_district">Район</label>
+          <select id="filter-district">
+            <option value="" data-i18n="filter_district_all">Усі райони</option>
+            <option value="Pechersk">Печерськ / Pechersk</option>
+            <option value="Podil">Поділ / Podil</option>
+            <option value="Obolon">Оболонь / Obolon</option>
+            <option value="Shevchenkivskyi">Шевченківський</option>
+            <option value="Solomyanskyi">Солом'янський</option>
+            <option value="Dniprovskyi">Дніпровський</option>
+            <option value="Kyiv region">Київська область</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>&nbsp;</label>
+          <button class="btn btn-outline btn-sm" id="filter-reset" data-i18n="filter_reset">Скинути</button>
+        </div>
+      </div>
+
+      <div class="results-count" id="results-count">Знайдено об'єктів: 12</div>
+      <div class="properties-grid" id="catalog-grid">
+        <!-- filled by JS -->
+      </div>
+      <p id="no-results" class="text-center hidden" style="color:var(--text-muted);padding:40px;" data-i18n="no_results">Нічого не знайдено.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">Lumina <span>Estate</span></div>
+          <p data-i18n="footer_desc">Сучасне агентство нерухомості в Києві. Допомагаємо знайти дім вашої мрії.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer_nav">Навігація</h4>
+          <div class="footer-links">
+            <a href="index.html" data-i18n="nav_home">Головна</a>
+            <a href="catalog.html" data-i18n="nav_catalog">Каталог</a>
+            <a href="services.html" data-i18n="nav_services">Послуги</a>
+            <a href="about.html" data-i18n="nav_about">Про нас</a>
+            <a href="contacts.html" data-i18n="nav_contacts">Контакти</a>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n="footer_contact">Контакти</h4>
+          <div class="footer-links">
+            <a href="tel:+380441234567">+38 (044) 123-45-67</a>
+            <a href="mailto:info@lumina-estate.ua">info@lumina-estate.ua</a>
+            <span data-i18n="address_value">вул. Хрещатик, 22, Київ</span>
+          </div>
+        </div>
+        <div>
+          <h4>Lumina Estate</h4>
+          <div class="footer-links">
+            <span>Київ та область</span>
+            <span data-i18n="hours_value">Пн–Пт: 9:00–19:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="copyright">© 2026 Valeria Kovalenko. Усі права захищено.</span>
+        <span>
+          <span data-i18n="developed">Сайт розроблено</span>
+          <a href="mailto:val2007eria@gmail.com">Valeria Kovalenko</a>
+          · val2007eria@gmail.com
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

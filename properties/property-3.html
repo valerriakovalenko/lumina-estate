@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Об'єкт — Lumina Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">Lumina <span>Estate</span></a>
+      <nav class="nav">
+        <a href="../index.html" data-i18n="nav_home">Головна</a>
+        <a href="../catalog.html" data-i18n="nav_catalog">Каталог</a>
+        <a href="../services.html" data-i18n="nav_services">Послуги</a>
+        <a href="../about.html" data-i18n="nav_about">Про нас</a>
+        <a href="../contacts.html" data-i18n="nav_contacts">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="ua">UA</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="property-detail" id="property-detail" data-id="3">
+    <!-- filled by JS -->
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">Lumina <span>Estate</span></div>
+          <p data-i18n="footer_desc">Сучасне агентство нерухомості в Києві. Допомагаємо знайти дім вашої мрії.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer_nav">Навігація</h4>
+          <div class="footer-links">
+            <a href="../index.html" data-i18n="nav_home">Головна</a>
+            <a href="../catalog.html" data-i18n="nav_catalog">Каталог</a>
+            <a href="../services.html" data-i18n="nav_services">Послуги</a>
+            <a href="../about.html" data-i18n="nav_about">Про нас</a>
+            <a href="../contacts.html" data-i18n="nav_contacts">Контакти</a>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n="footer_contact">Контакти</h4>
+          <div class="footer-links">
+            <a href="tel:+380441234567">+38 (044) 123-45-67</a>
+            <a href="mailto:info@lumina-estate.ua">info@lumina-estate.ua</a>
+            <span data-i18n="address_value">вул. Хрещатик, 22, Київ</span>
+          </div>
+        </div>
+        <div>
+          <h4>Lumina Estate</h4>
+          <div class="footer-links">
+            <span>Київ та область</span>
+            <span data-i18n="hours_value">Пн–Пт: 9:00–19:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="copyright">© 2026 Valeria Kovalenko. Усі права захищено.</span>
+        <span>
+          <span data-i18n="developed">Сайт розроблено</span>
+          <a href="mailto:val2007eria@gmail.com">Valeria Kovalenko</a>
+          · val2007eria@gmail.com
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
